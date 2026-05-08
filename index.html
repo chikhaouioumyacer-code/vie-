@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Vie+</title>
+
+<style>
+body {font-family: Arial; padding:20px;}
+.card {margin:10px 0; padding:10px; border:1px solid #ccc;}
+.imc-green{background:#d4edda;}
+.imc-orange{background:#fff3cd;}
+.imc-red{background:#f8d7da;}
+</style>
+</head>
+
+<body>
+
+<h1>Vie+</h1>
+
+<div class="card">
+<h2>IMC</h2>
+
+<input type="number" id="poids" placeholder="Poids">
+<input type="number" id="taille" placeholder="Taille (cm)">
+
+<button onclick="calcIMC()">Calculer</button>
+<button onclick="resetIMC()">Reset</button>
+
+<div id="resIMC"></div>
+</div>
+
+<script>
+function calcIMC(){
+
+let p = Number(document.getElementById("poids").value);
+let t = Number(document.getElementById("taille").value) / 100;
+
+let box = document.getElementById("resIMC");
+box.className = "";
+
+if(!p || !t){
+box.innerHTML = "❌ Données invalides";
+return;
+}
+
+let imc = (p / (t*t)).toFixed(1);
+let msg = "";
+
+if(imc < 18.5){
+msg = "❗ Insuffisance pondérale";
+box.classList.add("imc-orange");
+}
+else if(imc < 25){
+msg = "✅ Poids normal";
+box.classList.add("imc-green");
+}
+else if(imc < 30){
+msg = "⚠️ Surpoids";
+box.classList.add("imc-orange");
+}
+else{
+msg = "🚨 Obésité";
+box.classList.add("imc-red");
+}
+
+box.innerHTML = "IMC: " + imc + "<br>" + msg;
+}
+
+function resetIMC(){
+document.getElementById("poids").value="";
+document.getElementById("taille").value="";
+document.getElementById("resIMC").innerHTML="";
+}
+</script>
+
+</body>
+</html>
